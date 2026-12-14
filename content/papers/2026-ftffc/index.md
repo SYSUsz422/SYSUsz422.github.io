@@ -20,7 +20,29 @@ Short link · <https://sysusz422.github.io/f/4/>
 
 ## STK video
 
-{{< video src="res/stk.mp4" preload="metadata" >}}
+<video id="ftffc-stk" src="res/stk.mp4?v=5014a255" controls playsinline preload="metadata" aria-label="STK simulation of five satellites enclosing a target" style="display: block; width: 100%; aspect-ratio: 2326 / 1290; background: #000;"></video>
+<p id="ftffc-status" role="status" hidden>Loading the full video (33 MB)…</p>
+<script>
+(() => {
+  const player = document.getElementById('ftffc-stk');
+  const status = document.getElementById('ftffc-status');
+  // Retry without a byte range if the site's service worker cannot cache a partial response.
+  async function loadFullVideo() {
+    status.hidden = false;
+    try {
+      const response = await fetch(player.src);
+      if (response.status !== 200) throw new Error('Incomplete video');
+      const movie = await response.blob();
+      player.src = URL.createObjectURL(movie);
+      status.hidden = true;
+    } catch {
+      status.textContent = 'The video could not load. Use the MP4 link below to open it directly.';
+    }
+  }
+  if (player.error) loadFullVideo();
+  else player.addEventListener('error', loadFullVideo, { once: true });
+})();
+</script>
 
 <p style="text-align: center;"><strong>Supplementary Video 1.</strong> Systems Tool Kit (STK) visualization of the first 5,000 s. The yellow lines outline the satellites’ convex hull, and the cyan line traces the target’s trajectory.</p>
 
